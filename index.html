@@ -8,32 +8,7 @@
 <meta name="author" content="Ginés Carrascal de las Heras">
 <link rel="icon" href="logo.jpeg">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c:#2fe0d0;--m:#ff3d9a;--a:#ffb020;--v:#a98bff;--bg:#07080c;--tx:#d8e2ea;--tn:#8494a3}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 "IBM Plex Mono",ui-monospace,monospace;
- background-image:linear-gradient(rgba(47,224,208,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(47,224,208,.05) 1px,transparent 1px);background-size:40px 40px}
-main{max-width:980px;margin:auto;padding:56px 24px 40px}
-header{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
-header img{width:120px;height:120px;border-radius:12px;border:2px solid var(--c);box-shadow:0 0 24px rgba(47,224,208,.35)}
-h1{font:700 52px/1.05 "Space Grotesk",sans-serif;margin:0}
-h1 span{color:var(--c)}
-.boot{color:var(--a);margin:6px 0 0}
-.boot::after{content:"█";animation:p 1s steps(1) infinite}
-@keyframes p{50%{opacity:0}}
-.intro{margin:36px 0;font-size:18px}
-h2{font:600 15px "IBM Plex Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--m);margin:48px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{border:1px solid rgba(47,224,208,.3);border-radius:10px;padding:20px;background:rgba(10,14,20,.85)}
-.card h3{font:700 22px "Space Grotesk";margin:0 0 4px;color:#fff}
-.card .n{color:var(--a);font-size:13px}
-.card p{color:var(--tn);font-size:15px;margin:10px 0 14px}
-a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}
-.links a{margin-right:16px;font-size:14px}
-.card.pres{border-color:rgba(169,139,255,.5)}
-.card.pres .n{color:var(--v)}
-footer{margin-top:64px;color:var(--tn);font-size:13px;border-top:1px solid #1c2530;padding-top:18px}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <main>
@@ -49,20 +24,14 @@ footer{margin-top:64px;color:var(--tn);font-size:13px;border-top:1px solid #1c25
 
 <h2>// Libros</h2>
 <p style="margin:-4px 0 18px"><a href="https://www.amazon.es/stores/Gin%C3%A9s-Carrascal-de-las-Heras/author/B0HFDD9SYX?ref=ap_rdr&amp;shoppingPortalEnabled=true" target="_blank" rel="noopener" style="color:var(--a)">📚 Todos los libros en Amazon →</a></p>
+<!--LIBROS-->
 <div class="grid">
-  <div class="card"><div class="n">LIBRO 01</div><h3>De Metrópolis a ChatGPT</h3>
-    <p>Un siglo de inteligencia artificial visto a través de la ciencia ficción, década a década, desde <i>Metrópolis</i> (1927) hasta los grandes modelos de lenguaje.</p>
-    <div class="links"><a href="https://github.com/System-Ready/De_Metroopolis_a_ChatGPT">🇪🇸 Español</a><a href="https://github.com/System-Ready/From_Metropolis_to_ChatGPT">🇬🇧 English</a></div></div>
-  <div class="card"><div class="n">LIBRO 02</div><h3>El Creador y la Criatura</h3>
-    <p>La relación entre el creador humano y la criatura artificial en el cine y las series: nuestros miedos, nuestros anhelos y la búsqueda del Creador.</p>
-    <div class="links"><a href="https://github.com/System-Ready/El_Creador_y_la_Criatura">🇪🇸 Español</a><a href="https://github.com/System-Ready/The_Creator_and_the_Creature">🇬🇧 English</a></div></div>
-  <div class="card"><div class="n">LIBRO 03</div><h3>Máquinas que aprenden de nosotros</h3>
-    <p>Lo que los Doctores de la Iglesia revelan sobre los LLM: Agustín, Tomás de Aquino, Anselmo o Buenaventura frente a la memoria, el contexto, las alucinaciones y el alineamiento.</p>
-    <div class="links"><a href="https://github.com/System-Ready/Maquinas_que_aprenden_de_nosotros">🇪🇸 Español</a></div></div>
-  <div class="card"><div class="n">LIBRO 04</div><h3>Lágrimas en la lluvia</h3>
-    <p>La conciencia ante la muerte en la ciencia ficción: fabricar una mente, copiar el yo, sobrevivir al cuerpo. Entre el dualismo, el hilemorfismo y el transhumanismo.</p>
-    <div class="links"><a href="https://github.com/System-Ready/Lagrimas_en_la_lluvia">🇪🇸 Español</a></div></div>
+  <a class="card libro" href="libros/metropolis.html"><img src="img/metropolis.jpg" alt="Portada de De Metrópolis a ChatGPT"><div><div class="n">LIBRO 01</div><h3>De Metrópolis a ChatGPT</h3><p>Un siglo de inteligencia artificial visto a través de la ciencia ficción</p><div class="tags"><span class="tag">🇪🇸 Español</span><span class="tag">🇬🇧 English</span></div></div></a>
+  <a class="card libro" href="libros/creador.html"><img src="img/creador.jpg" alt="Portada de El Creador y la Criatura"><div><div class="n">LIBRO 02</div><h3>El Creador y la Criatura</h3><p>Nuestra relación con la inteligencia artificial vista a través de un siglo de ciencia ficción</p><div class="tags"><span class="tag">🇪🇸 Español</span><span class="tag">🇬🇧 English</span></div></div></a>
+  <a class="card libro" href="libros/maquinas.html"><img src="img/maquinas.jpg" alt="Portada de Máquinas que aprenden de nosotros"><div><div class="n">LIBRO 03</div><h3>Máquinas que aprenden de nosotros</h3><p>Lo que los Doctores de la Iglesia revelan sobre los grandes modelos de lenguaje</p><div class="tags"><span class="tag">🇪🇸 Español</span></div></div></a>
+  <a class="card libro" href="libros/lagrimas.html"><img src="img/lagrimas.jpg" alt="Portada de Lágrimas en la lluvia"><div><div class="n">LIBRO 04</div><h3>Lágrimas en la lluvia</h3><p>La conciencia ante la muerte y la promesa de continuar vista a través de la ciencia ficción</p><div class="tags"><span class="tag">🇪🇸 Español</span></div></div></a>
 </div>
+<!--/LIBROS-->
 
 <h2>// Presentaciones</h2>
 <div class="grid">
