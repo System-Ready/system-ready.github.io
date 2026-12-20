@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System-Ready · Serie SISTEMA_INICIADO</title>
+<meta name="description" content="Serie de ensayos sobre humanos e inteligencia artificial, de Ginés Carrascal de las Heras.">
+<meta name="author" content="Ginés Carrascal de las Heras">
+<link rel="icon" href="logo.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#2fe0d0;--m:#ff3d9a;--a:#ffb020;--v:#a98bff;--bg:#07080c;--tx:#d8e2ea;--tn:#8494a3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 "IBM Plex Mono",ui-monospace,monospace;
+ background-image:linear-gradient(rgba(47,224,208,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(47,224,208,.05) 1px,transparent 1px);background-size:40px 40px}
+main{max-width:980px;margin:auto;padding:56px 24px 40px}
+header{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+header img{width:120px;height:120px;border-radius:12px;border:2px solid var(--c);box-shadow:0 0 24px rgba(47,224,208,.35)}
+h1{font:700 52px/1.05 "Space Grotesk",sans-serif;margin:0}
+h1 span{color:var(--c)}
+.boot{color:var(--a);margin:6px 0 0}
+.boot::after{content:"█";animation:p 1s steps(1) infinite}
+@keyframes p{50%{opacity:0}}
+.intro{margin:36px 0;font-size:18px}
+h2{font:600 15px "IBM Plex Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--m);margin:48px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{border:1px solid rgba(47,224,208,.3);border-radius:10px;padding:20px;background:rgba(10,14,20,.85)}
+.card h3{font:700 22px "Space Grotesk";margin:0 0 4px;color:#fff}
+.card .n{color:var(--a);font-size:13px}
+.card p{color:var(--tn);font-size:15px;margin:10px 0 14px}
+a{color:var(--c);text-decoration:none}a:hover{text-decoration:underline}
+.links a{margin-right:16px;font-size:14px}
+.card.pres{border-color:rgba(169,139,255,.5)}
+.card.pres .n{color:var(--v)}
+footer{margin-top:64px;color:var(--tn);font-size:13px;border-top:1px solid #1c2530;padding-top:18px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="logo.jpeg" alt="System-Ready">
+  <div>
+    <h1>System<span>-</span>Ready</h1>
+    <p class="boot">&gt; SISTEMA_INICIADO</p>
+  </div>
+</header>
+
+<p class="intro">Serie de ensayos de <b>Ginés Carrascal de las Heras</b> sobre la relación entre los humanos y la inteligencia artificial. La recorre a través de un siglo de ciencia ficción y, más recientemente, en diálogo con el pensamiento clásico y la teología cristiana. Los libros están escritos con una estética retro-futurista de terminal de los años 80 y se publican en PDF de bolsillo y en EPUB.</p>
+
+<h2>// Libros</h2>
+<div class="grid">
+  <div class="card"><div class="n">LIBRO 01</div><h3>De Metrópolis a ChatGPT</h3>
+    <p>Un siglo de inteligencia artificial visto a través de la ciencia ficción, década a década, desde <i>Metrópolis</i> (1927) hasta los grandes modelos de lenguaje.</p>
+    <div class="links"><a href="https://github.com/System-Ready/De_Metroopolis_a_ChatGPT">🇪🇸 Español</a><a href="https://github.com/System-Ready/From_Metropolis_to_ChatGPT">🇬🇧 English</a></div></div>
+  <div class="card"><div class="n">LIBRO 02</div><h3>El Creador y la Criatura</h3>
+    <p>La relación entre el creador humano y la criatura artificial en el cine y las series: nuestros miedos, nuestros anhelos y la búsqueda del Creador.</p>
+    <div class="links"><a href="https://github.com/System-Ready/El_Creador_y_la_Criatura">🇪🇸 Español</a><a href="https://github.com/System-Ready/The_Creator_and_the_Creature">🇬🇧 English</a></div></div>
+  <div class="card"><div class="n">LIBRO 03</div><h3>Máquinas que aprenden de nosotros</h3>
+    <p>Lo que los Doctores de la Iglesia revelan sobre los LLM: Agustín, Tomás de Aquino, Anselmo o Buenaventura frente a la memoria, el contexto, las alucinaciones y el alineamiento.</p>
+    <div class="links"><a href="https://github.com/System-Ready/Maquinas_que_aprenden_de_nosotros">🇪🇸 Español</a></div></div>
+  <div class="card"><div class="n">LIBRO 04</div><h3>Lágrimas en la lluvia</h3>
+    <p>La conciencia ante la muerte en la ciencia ficción: fabricar una mente, copiar el yo, sobrevivir al cuerpo. Entre el dualismo, el hilemorfismo y el transhumanismo.</p>
+    <div class="links"><a href="https://github.com/System-Ready/Lagrimas_en_la_lluvia">🇪🇸 Español</a></div></div>
+</div>
+
+<h2>// Presentaciones</h2>
+<div class="grid">
+  <div class="card pres"><div class="n">SESIÓN · 5 H</div><h3>Bits, neuronas y qubits</h3>
+    <p>Inteligencia artificial, computación cuántica y lo que pasa cuando se encuentran. 182 diapositivas con interactivos.</p>
+    <div class="links"><a href="https://system-ready.github.io/bits-neuronas-qubits/">▶ Ver la presentación</a></div></div>
+</div>
+
+<footer>© 2026 Ginés Carrascal de las Heras · <a href="https://github.com/System-Ready">github.com/System-Ready</a></footer>
+</main>
+</body>
+</html>
