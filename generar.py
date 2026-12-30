@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Genera index.html y libros/*.html a partir de los titulos-publicados.tex de los libros.
-Para añadir enlaces de Amazon por libro e idioma, rellena AMAZON y vuelve a ejecutar."""
+Para añadir enlaces de Amazon por libro e idioma, rellena AMAZON y vuelve a ejecutar.
+Para publicar una edición inglesa, quita el libro de EN_PENDIENTE y vuelve a ejecutar."""
 import re, html, pathlib
 B = pathlib.Path(__file__).resolve().parent.parent
 OUT = pathlib.Path(__file__).resolve().parent
@@ -9,17 +10,16 @@ AUTOR = "https://www.amazon.es/stores/Gin%C3%A9s-Carrascal-de-las-Heras/author/B
 AMAZON = {
   "metropolis": {"es": "", "en": ""},
   "creador":    {"es": "", "en": ""},
-  "maquinas":   {"es": ""},
-  "lagrimas":   {"es": ""},
+  "maquinas":   {"es": "", "en": ""},
+  "lagrimas":   {"es": "", "en": ""},
 }
-REPOS = {"metropolis": {"es": "De_Metroopolis_a_ChatGPT", "en": "From_Metropolis_to_ChatGPT"},
-         "creador": {"es": "El_Creador_y_la_Criatura", "en": "The_Creator_and_the_Creature"},
-         "maquinas": {"es": "Maquinas_que_aprenden_de_nosotros"},
-         "lagrimas": {"es": "Lagrimas_en_la_lluvia"}}
+# Ediciones inglesas sin traducir todavía: su ficha ya está escrita, pero no se publica
+EN_PENDIENTE = {"maquinas", "lagrimas"}
 
 ACC = {"'":"\u0301","~":"\u0303","\"":"\u0308"}
 def tex2html(t):
     t = re.sub(r"\\([’'~\"])\{?\\?([a-zA-Z])\}?", lambda m: __import__("unicodedata").normalize("NFC", m[2].replace("i","i")+ACC[m[1]]), t)
+    t = t.replace("\\allowbreak{}","")
     t = t.replace("---","—").replace("``","“").replace("''","”").replace("\\_","_")
     t = html.escape(t, quote=False)
     t = re.sub(r"\\emph\{([^}]*)\}", r"<i>\1</i>", t)
@@ -46,15 +46,10 @@ def fichas(path, en):
 es = fichas(B/"Lagrimas_en_la_lluvia/frontmatter/titulos-publicados.tex", False)
 en = fichas(B/"The_Creator_and_the_Creature/frontmatter/titulos-publicados.tex", True)
 LIB = []
-for i, slug in enumerate(["metropolis", "creador", "maquinas"]):
+for i, slug in enumerate(["metropolis", "creador", "maquinas", "lagrimas"]):
     d = {"slug": slug, "n": i+1, "es": es[i]}
-    if "en" in REPOS[slug]: d["en"] = en[i]
+    if slug not in EN_PENDIENTE: d["en"] = en[i]
     LIB.append(d)
-LIB.append({"slug": "lagrimas", "n": 4, "es": ("Lágrimas en la lluvia",
-  "La conciencia ante la muerte y la promesa de continuar vista a través de la ciencia ficción", [
-  "¿Qué queda del yo cuando el cuerpo deja de ser único, irreemplazable o incluso necesario? Este ensayo personal usa el cine y las series de ciencia ficción como laboratorio de preguntas filosóficas y teológicas sobre la identidad, la muerte y la continuidad de la conciencia: fabricar una mente, implantar recuerdos, copiar o transferir el yo, sobrevivir a la muerte del cuerpo o disolverse en una conciencia colectiva.",
-  "El hilo crítico que recorre todo el libro es la tensión entre el <b>dualismo</b> (la mente o el alma como algo separable del cuerpo) y el <b>hilemorfismo</b> (el alma como forma del cuerpo). Sobre ese fondo se leen las promesas del <b>transhumanismo</b> (mejorar y prolongar lo humano) y del <b>posthumanismo</b> (superarlo o disolverlo). Solo entran en el análisis mecanismos tecnológicos o pseudocientíficos: la magia queda fuera.",
-  "Es el cuarto libro de la serie SISTEMA_INICIADO y continúa la conversación iniciada en <i>De Metrópolis a ChatGPT</i> y <i>El Creador y la Criatura</i>. Puede leerse de forma independiente."])})
 
 CSS = (OUT/"estilo.css")
 FLAG = {"es": "🇪🇸 Español", "en": "🇬🇧 English"}
